@@ -1,0 +1,11 @@
+{
+  "name": "kidrove-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "start cmd /k \"cd client && npm run dev\" && start cmd /k \"cd server && npm run dev\"",
+    "install:all": "cd client && npm install && cd ../server && npm install",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build"
+  }
+}

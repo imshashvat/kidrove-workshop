@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* ─── Kidrove Design Tokens ─────────────────────────────────── */
+@theme {
+  --font-sans: 'Poppins', 'Inter', system-ui, sans-serif;
+
+  /* Brand purple (exact navbar color) */
+  --color-kr-purple:       #7C3AED;
+  --color-kr-purple-dark:  #6D28D9;
+  --color-kr-purple-light: #EDE9FE;
+  --color-kr-purple-soft:  #F5F3FF;
+
+  /* Announcement bar */
+  --color-kr-amber:        #F59E0B;
+  --color-kr-amber-dark:   #D97706;
+
+  /* Pink (CTA / subscribe) */
+  --color-kr-pink:         #EC4899;
+  --color-kr-pink-dark:    #DB2777;
+
+  /* Text */
+  --color-kr-text:         #111827;
+  --color-kr-text-mid:     #374151;
+  --color-kr-text-light:   #6B7280;
+
+  /* Backgrounds */
+  --color-kr-bg:           #F3F4F6;
+  --color-kr-bg-card:      #FFFFFF;
+
+  /* Green / teal accent */
+  --color-kr-teal:         #0D9488;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F3F4F6;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* ─── Kidrove Logo Colors (each letter a different color) ────── */
+.logo-k  { color: #EF4444; }  /* red    */
+.logo-i  { color: #F97316; }  /* orange */
+.logo-d  { color: #EAB308; }  /* yellow */
+.logo-r  { color: #22C55E; }  /* green  */
+.logo-o  { color: #3B82F6; }  /* blue   */
+.logo-v  { color: #8B5CF6; }  /* purple */
+.logo-e  { color: #EC4899; }  /* pink   */
+
+/* ─── Announcement bar ───────────────────────────────────────── */
+.announcement-bar {
+  background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%);
+}
+
+/* ─── Navbar purple ──────────────────────────────────────────── */
+.kr-navbar {
+  background-color: #7C3AED;
+}
+
+/* ─── Card styles ────────────────────────────────────────────── */
+.kr-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.kr-card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+  transform: translateY(-3px);
+}
+
+/* ─── Purple icon square (Kidrove style) ─────────────────────── */
+.kr-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #7C3AED;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Category pill ──────────────────────────────────────────── */
+.kr-pill {
+  border-radius: 9999px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid #E5E7EB;
+  background: #ffffff;
+  color: #374151;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.kr-pill:hover { border-color: #7C3AED; color: #7C3AED; }
+.kr-pill.active {
+  background: #1F2937;
+  color: #ffffff;
+  border-color: #1F2937;
+}
+
+/* ─── Primary CTA button (orange/purple) ─────────────────────── */
+.kr-btn-primary {
+  background: #7C3AED;
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 10px 24px;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.kr-btn-primary:hover {
+  background: #6D28D9;
+  transform: translateY(-1px);
+}
+
+/* ─── Pink subscribe / enroll button ────────────────────────── */
+.kr-btn-pink {
+  background: #EC4899;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.kr-btn-pink:hover { background: #DB2777; }
+
+/* ─── Accordion animation ─────────────────────────────────────── */
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease;
+}
+
+/* ─── Section title (Kidrove uses big bold black) ─────────────── */
+.kr-section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.2;
+}
+
+/* ─── Fade-up animation ───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease both; }
+
+/* ─── Photo overlay card (used in Kidrove top picks) ─────────── */
+.photo-card {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+}
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.photo-card:hover img { transform: scale(1.05); }
+.photo-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 50%);
+}
+.photo-card-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  color: white;
+  font-weight: 700;
+}
+
+/* ─── Form inputs matching Kidrove style ─────────────────────── */
+.kr-input {
+  width: 100%;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 12px 16px 12px 16px;   /* left padding overridden per-field via inline style */
+  font-size: 14px;
+  font-family: inherit;
+  color: #111827;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+.kr-input::placeholder { color: #9CA3AF; }
+.kr-input:focus { border-color: #7C3AED; box-shadow: 0 0 0 3px rgba(124,58,237,0.08); }
+.kr-input.error { border-color: #EF4444; background: #FFF5F5; }
+
+/* ─── Social icons (purple circles like Kidrove footer) ─────── */
+.kr-social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #7C3AED;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.kr-social-icon:hover { background: #6D28D9; }
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F3F4F6; }
+::-webkit-scrollbar-thumb { background: #A78BFA; border-radius: 3px; }
