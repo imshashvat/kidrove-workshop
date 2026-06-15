@@ -18,7 +18,8 @@ export function useEnquiry() {
     setState({ loading: true, success: false, error: null });
 
     try {
-      const res = await fetch('/api/enquiry', {
+      const apiBase = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${apiBase}/api/enquiry`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
