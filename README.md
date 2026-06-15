@@ -27,8 +27,8 @@ A fully responsive, production-grade workshop landing page built for **Kidrove**
 
 | Service | URL |
 |---------|-----|
-| Frontend | *(Deploy to Vercel — see below)* |
-| Backend API | *(Deploy to Render — see below)* |
+| Frontend | [Live Site](https://kidrove-workshop-phi.vercel.app/) |
+| Backend API | [API endpoint](https://kidrove-backend-production.up.railway.app) |
 
 ---
 
@@ -195,26 +195,25 @@ Returns server + DB status.
 1. Push to GitHub
 2. Import repo in [Vercel](https://vercel.com)
 3. Set **Root Directory** to `client`
-4. Add environment variable: `VITE_API_URL=https://your-api.onrender.com`
+4. Add environment variable: `VITE_API_URL=https://kidrove-backend-production.up.railway.app`
 5. Deploy!
 
-### Backend → Render
+### Backend → Railway
 
-1. Create a new **Web Service** on [Render](https://render.com)
-2. Set **Root Directory** to `server`
-3. Build command: `npm install && npm run build`
-4. Start command: `npm start`
-5. Add environment variables:
+1. Create a new project on [Railway](https://railway.com) and deploy from your GitHub repo.
+2. Go to settings and set **Root Directory** to `server`.
+3. Add the following environment variables:
    - `MONGO_URI` — your MongoDB Atlas connection string
-   - `FRONTEND_URL` — your Vercel frontend URL
+   - `FRONTEND_URL` — your Vercel frontend URL (`https://kidrove-workshop-phi.vercel.app`)
    - `NODE_ENV=production`
+4. Railway will automatically build and deploy.
 
 ### Database → MongoDB Atlas
 
 1. Create a free [MongoDB Atlas](https://cloud.mongodb.com) cluster (M0 free tier)
 2. Create a database user
-3. Whitelist `0.0.0.0/0` (for Render)
-4. Copy the connection string to your Render environment variables
+3. Whitelist `0.0.0.0/0` (for Railway dynamic IPs)
+4. Copy the connection string to your Railway environment variables
 
 ---
 
